@@ -1,5 +1,8 @@
 # Arnold
 
+[![CI](https://github.com/cpo-labs/arnold/actions/workflows/ci.yml/badge.svg)](https://github.com/cpo-labs/arnold/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A health tracker you talk to. Send a photo of your plate, say "two beers and a
 20 minute walk", step on a scale and tell it the number. It answers in seconds
 with what it logged and where your day stands.
@@ -7,28 +10,9 @@ with what it logged and where your day stands.
 No app to open, no database of foods to search, no portion picker. Just a
 Telegram chat.
 
-```
-You    [photo of a plate]
-       had this for lunch
+![A chat with Arnold: a photo of a plate is logged, a forgotten drink is added, a portion is corrected](docs/images/chat.png)
 
-Arnold Logged: grilled salmon, potatoes, green beans (640 kcal)
-
-       Today: 1,420 in / 2,510 out - deficit 1,090 kcal. Target 1,870, 450 left.
-       Protein 96 / 152 g.
-       Trend: 84.2 kg, -0.62 kg per week (-0.74 %). 5 of the last 7 days.
-
-You    forgot to say, two beers last night
-
-Arnold Logged: Alcohol 2 drinks
-       Alcohol 2 drinks, 300 kcal
-       ...
-
-You    actually that photo was 300 g of salmon not 180
-
-Arnold Updated: grilled salmon, potatoes, green beans (640 kcal) (portion corrected)
-
-       Today: 1,600 in / 2,510 out - deficit 910 kcal. Target 1,870, 270 left.
-```
+The replies above are the bot's real receipt format, filled with sample data.
 
 It runs on free tiers: Vercel for the code, Supabase for the database, and your
 own Anthropic API key for the intelligence. Setup takes about fifteen minutes,
@@ -297,7 +281,7 @@ sees your messages.
 
 ```bash
 npm run dev        # local server on :3000
-npm test           # 131 tests, no network, no API key needed
+npm test           # 138 tests, no network, no API key needed
 npm run typecheck
 npm run check      # verify a real deployment end to end
 npm run live       # one real API call: does the model understand your schema?

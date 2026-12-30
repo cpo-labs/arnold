@@ -92,9 +92,11 @@ export async function record(
           continue;
         }
         await journal(corr.table, corr.id, 'update', before, corr.changes ?? {}, corr.reason);
+        // Show what the row says now, not what it said before the correction.
+        const after = (await db.rowById(corr.table, corr.id)) ?? before;
         out.items.push({
           kind: 'correction',
-          text: `updated ${label(corr.table, before)}${corr.reason ? ` (${corr.reason})` : ''}`,
+          text: `${label(corr.table, after)}${corr.reason ? ` (${corr.reason})` : ''}`,
         });
       }
     } catch (err) {
